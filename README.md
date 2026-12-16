@@ -31,7 +31,7 @@ python -m unittest discover -s tests -v
 streamlit run app.py
 ```
 
-The expected SHA-256 of the decompressed input is `2d525397a8073eb0c2650b0cc890d027bbf993e15869474e11e1038483596759`. The analysis regenerates `results.json` and tables/figures in `analysis_outputs/`. The dashboard reads only the saved results; it never fits models. Its bias and reference-fare controls change the counterfactual and interval; the assumed bias is fixed within each scenario, not estimated.
+The expected SHA-256 of the decompressed input is `2d525397a8073eb0c2650b0cc890d027bbf993e15869474e11e1038483596759`. The analysis regenerates `results.json` and tables/figures in `analysis_outputs/`. The dashboard reads only the saved results and diagnostic tables; it never fits models. Its executive overview, event study, quarterly group trends, robustness and decision-support sections preserve the original baseline estimate. The quarterly descriptive chart is exported by the estimation module from the exact analysis sample. Its bias and reference-fare controls change the counterfactual and interval; the assumed bias is fixed within each scenario, not estimated.
 
 The live Streamlit Community Cloud app is deployed from this repository, branch `main`, entrypoint `app.py`. No secret or API key is needed.
 
@@ -41,11 +41,11 @@ The live Streamlit Community Cloud app is deployed from this repository, branch 
 - `Airline_Merger_Milestone2_Resubmission.ipynb`: executed technical analysis and diagnostics underlying the final report.
 - `src/analysis.py`: estimation, robustness, sensitivity and results export.
 - `src/scenarios.py`: reusable scenario arithmetic.
-- `app.py`: Streamlit dashboard.
+- `app.py`: consulting-style Streamlit dashboard with live counterfactuals, historical diagnostics, robustness and recommendations.
 - `results.json`: verified saved estimates.
 - `data/airline_panel.csv.gz`: compressed analysis panel.
-- `analysis_outputs/`: reproducible numerical diagnostics.
-- `tests/test_revision.py`: arithmetic and Streamlit interaction tests.
+- `analysis_outputs/`: reproducible numerical diagnostics, including quarterly fare-proxy means.
+- `tests/test_revision.py`: arithmetic, quarterly reconciliation and Streamlit interaction tests.
 - AI methodology appendix: submitted separately as a PDF, with four P.R.I.M.E. entries.
 
 ## Assistance and limitations

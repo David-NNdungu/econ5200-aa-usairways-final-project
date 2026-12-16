@@ -24,18 +24,36 @@ class RevisionTests(unittest.TestCase):
         doubled=scenario(self.r,2,400,5)
         self.assertAlmostEqual(doubled['counterfactual_fare'],2*up['counterfactual_fare'])
         self.assertAlmostEqual(doubled['effect_pct'],up['effect_pct'])
+    def test_quarterly_fares_reconcile_with_group_period_means(self):
+        import pandas as pd
+        q=pd.read_csv(ROOT/'analysis_outputs/quarterly_fares.csv')
+        saved=pd.read_csv(ROOT/'analysis_outputs/group_period_means.csv')
+        self.assertEqual(len(q),40)
+        self.assertEqual(int(q.route_quarters.sum()),self.r['n'])
+        self.assertNotIn(2013,set(q.year))
+        q['post']=(q.year>=2014).astype(int)
+        for row in saved.itertuples():
+            g=q.loc[(q.treated==row.treated)&(q.post==row.post)]
+            self.assertEqual(int(g.route_quarters.sum()),row.N)
+            self.assertAlmostEqual((g.mean_fare*g.route_quarters).sum()/g.route_quarters.sum(),row.mean_fare,9)
+
     def test_streamlit_inputs_change_counterfactual(self):
         at=AppTest.from_file(str(ROOT/'app.py'),default_timeout=30).run()
         self.assertEqual(len(at.exception),0)
         self.assertEqual(len(at.slider),2)
-        first=at.metric[0].value
+        metric=lambda label: next(m for m in at.metric if m.label==label)
+        first=metric('Scenario fare-proxy effect').value
+        interval_before=metric('95% conditional interval').value
+        self.assertEqual(len(at.get('plotly_chart')),5)
         at.slider(key='bias').set_value(2.0).run()
         self.assertEqual(len(at.exception),0)
-        self.assertNotEqual(first,at.metric[0].value)
+        self.assertNotEqual(first,metric('Scenario fare-proxy effect').value)
+        self.assertNotEqual(interval_before,metric('95% conditional interval').value)
         expected=scenario(self.r,2,200,5)
-        self.assertEqual(at.metric[0].value,f"{expected['effect_pct']:+.2f}%")
+        self.assertEqual(metric('Scenario fare-proxy effect').value,f"{expected['effect_pct']:+.2f}%")
+        self.assertEqual(metric('95% conditional interval').value,f"[{expected['low_pct']:+.2f}%, {expected['high_pct']:+.2f}%]")
         at.number_input(key='reference').set_value(400.0).run()
-        self.assertEqual(at.metric[2].value,f"${2*expected['counterfactual_fare']:.2f}")
+        self.assertEqual(metric('Illustrative fare under this effect').value,f"${2*expected['counterfactual_fare']:.2f}")
         at.slider(key='bias').set_value(-5.0).run()
         at.slider(key='threshold').set_value(0.0).run()
         self.assertIn('exceeds',at.info[0].value)

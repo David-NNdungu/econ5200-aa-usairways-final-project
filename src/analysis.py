@@ -77,6 +77,11 @@ def _run_core(input_path, output_dir):
     panel = panel.sort_values(['route', 't']).reset_index(drop=True)
     assert panel.shape[0] == 25737 and panel.route.nunique() == 1653
     assert len(treated_routes) == 418 and len(control_routes) == 1235
+    # Descriptive trend series for the dashboard, using the exact estimation sample.
+    quarterly = panel.groupby(['year', 'quarter', 'treated'], as_index=False).agg(
+        mean_fare=('fare_proxy', 'mean'), route_quarters=('fare_proxy', 'size'))
+    quarterly['t'] = 4 * (quarterly.year - 2011) + quarterly.quarter - 1
+    quarterly.sort_values(['treated', 't']).to_csv(OUTPUT / 'quarterly_fares.csv', index=False)
     flow = pd.DataFrame([
         ['Input carrier-route-quarters', len(carrier)], ['All route-quarters', len(rq)],
         ['Retained route-quarters', len(panel)], ['Overlap routes', len(treated_routes)],
