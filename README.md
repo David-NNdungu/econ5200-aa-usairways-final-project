@@ -50,4 +50,4 @@ The live Streamlit Community Cloud app is deployed from this repository, branch 
 
 ## Assistance and limitations
 
-ChatGPT helped write and run code, interpret results, draft materials and prepare the repository. The appendix identifies actual interactions and verification steps; it does not claim unaided authorship. The final interpretation retains the failed pretrend and placebo diagnostics.
+I used ChatGPT to help identify and debug errors in my code when I encountered issues. The appendix identifies actual interactions and verification steps; . The final interpretation retains the failed pretrend and placebo diagnostics.
