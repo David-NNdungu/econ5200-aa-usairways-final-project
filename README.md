@@ -17,15 +17,15 @@ The input is a previously collapsed BTS DB1B-derived carrier-route-quarter panel
 
 The outcome is the equal-weight average of stored carrier fares, not a passenger-weighted average. The supplied passenger field was produced using analytic-weighted sums and is not a raw passenger count. Affiliate classifications and aggregation remain unvalidated. The treatment package includes merger and remedies.
 
-Source: [BTS DB1B](https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFI&Yv0x=D). The exact derived version used in the milestone is supplied separately; it is not the full raw DB1B database.
+Source: [BTS DB1B](https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFI&Yv0x=D). The included compressed input is the exact derived version used in the milestone, not the full raw DB1B database.
 
 ## Reproduce
 
-Python 3.12 recommended. Place the supplied milestone input at `data/airline_panel.csv`, then run from the repository root:
+Python 3.12 recommended. From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
-
+python -c "import gzip, shutil; f=gzip.open('data/airline_panel.csv.gz','rb'); o=open('data/airline_panel.csv','wb'); shutil.copyfileobj(f,o); f.close(); o.close()"
 python -m src.analysis --data data/airline_panel.csv
 python -m unittest discover -s tests -v
 streamlit run app.py
@@ -42,7 +42,7 @@ For Streamlit Community Cloud, select this repository, branch `main`, and entryp
 - `src/scenarios.py`: reusable scenario arithmetic.
 - `app.py`: Streamlit dashboard.
 - `results.json`: verified saved estimates.
-- `data/airline_panel.csv`: separately supplied milestone analysis panel (not committed).
+- `data/airline_panel.csv.gz`: compressed analysis panel.
 - `analysis_outputs/`: reproducible numerical diagnostics.
 - `tests/test_revision.py`: arithmetic and Streamlit interaction tests.
 - `docs/PRIME_Appendix.md`: three AI methodology entries.
