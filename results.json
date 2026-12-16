@@ -1,0 +1,83 @@
+{
+  "question": "How sensitive is the estimated merger fare-proxy effect to hidden bias?",
+  "design": "Difference-in-differences with route and calendar-quarter fixed effects",
+  "estimand": "Selected-route log carrier-fare proxy; provisional association pending identification",
+  "estimate": -0.008934714243110252,
+  "se": 0.009935449609893194,
+  "ci_low": -0.028408817151150928,
+  "ci_high": 0.010539388664930422,
+  "n": 25737,
+  "routes": 1653,
+  "unit": "log equal-weight carrier-fare proxy per route-quarter",
+  "baseline": 218.25726542523878,
+  "robustness_value": 0.012866385723409047,
+  "robustness_value_convention": "conventional OLS geometry, not clustered significance",
+  "pretrend_p": 0.0005002634919328494,
+  "data_sha256": "2d525397a8073eb0c2650b0cc890d027bbf993e15869474e11e1038483596759",
+  "decision_threshold_pct": 5.0,
+  "naive": {
+    "Specification": "Naive: overlap after vs before",
+    "Coefficient": 0.025599530199936535,
+    "SE": 0.007295626037057445,
+    "Effect %": 2.593001220828401,
+    "95% low": 1.132236133775788,
+    "95% high": 4.074865758670664,
+    "p value": 0.0004989673505564098,
+    "Rows": 7948,
+    "Routes": 418
+  },
+  "post_only_naive": {
+    "Specification": "Naive: overlap vs others, post only",
+    "Coefficient": 0.1952115363536888,
+    "SE": 0.018607522457098395,
+    "Effect %": 21.55680961374707,
+    "95% low": 17.199822193523982,
+    "95% high": 26.075771165199097,
+    "p value": 7.581103982742995e-25,
+    "Rows": 14887,
+    "Routes": 1413
+  },
+  "naive_adjusted_gap_pp": -3.482493050209685,
+  "naive_adjusted_gap_log": -0.034534244443046785,
+  "sensitivity_bound": {
+    "rv": 0.012866385723409047,
+    "ols_se": 0.004447624983281173,
+    "ols_t": -2.0088731124355705,
+    "dof": 24064,
+    "extended_rv": 0.038808578246430074,
+    "extended_beta": 0.038637881701899246,
+    "extended_ols_se": 0.006292651530558607,
+    "extended_dof": 24061,
+    "extended_pretrend_p": 0.00047399965518555713,
+    "extended_row": {
+      "Specification": "TWFE plus pre-characteristics x post",
+      "Coefficient": 0.038637881701899225,
+      "SE": 0.01406116322937219,
+      "Effect %": 3.9394031896350885,
+      "95% low": 1.1138700250259885,
+      "95% high": 6.843893253652053,
+      "p value": 0.006003323206827576,
+      "Rows": 25737,
+      "Routes": 1653
+    }
+  },
+  "strongest_benchmark": {
+    "Benchmark": "baseline_distance_x_post",
+    "Partial R2 with treatment": 0.14237123442069563,
+    "Partial R2 with outcome": 0.013204658741804997,
+    "Bias bound (log units)": 0.0323025730425582,
+    "Bound / abs(beta)": 3.615400802265993
+  },
+  "strongest_extended_benchmark": {
+    "Benchmark": "baseline_distance_x_post",
+    "Partial R2 with treatment": 0.24368921288941417,
+    "Partial R2 with outcome": 0.009355050775637131,
+    "Bias bound (log units)": 0.05358973367259819,
+    "Bound / abs(beta)": 1.3869739051963603
+  },
+  "scope_warning": "Passenger weighting and affiliates are unvalidated; pretrends reject. Scenarios do not establish causality.",
+  "default_scenario": {
+    "assumed_bias_log_points": 0.0,
+    "illustrative_baseline_fare": 200.0
+  }
+}
