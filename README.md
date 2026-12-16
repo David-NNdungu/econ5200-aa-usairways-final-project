@@ -38,6 +38,7 @@ For Streamlit Community Cloud, select this repository, branch `main`, and entryp
 ## Repository structure
 
 - `Airline_Merger_EDA.ipynb`: original EDA.
+- `Airline_Merger_Milestone2_Resubmission.ipynb`: executed technical analysis and diagnostics underlying the final report.
 - `src/analysis.py`: estimation, robustness, sensitivity and results export.
 - `src/scenarios.py`: reusable scenario arithmetic.
 - `app.py`: Streamlit dashboard.
@@ -45,7 +46,7 @@ For Streamlit Community Cloud, select this repository, branch `main`, and entryp
 - `data/airline_panel.csv.gz`: compressed analysis panel.
 - `analysis_outputs/`: reproducible numerical diagnostics.
 - `tests/test_revision.py`: arithmetic and Streamlit interaction tests.
-- `docs/PRIME_Appendix.md`: three AI methodology entries.
+- AI methodology appendix: submitted separately as a PDF, with four P.R.I.M.E. entries.
 
 ## Assistance and limitations
 
