@@ -9,7 +9,7 @@ David Njihia Ndungu | ECON 5200 | December 2026
 ## Links
 
 - Dashboard: [Live Streamlit app](https://aa-usairways-merger-david-ndungu.streamlit.app/)
-- Five-minute video: recording/upload pending.
+- Presentation video: [Watch the ECON 5200 presentation](https://youtu.be/Whn2PmSu_Qg).
 
 ## Data and design
 
