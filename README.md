@@ -8,7 +8,7 @@ David Njihia Ndungu | ECON 5200 | December 2026
 
 ## Links
 
-- Dashboard: deployment pending (see instructions below).
+- Dashboard: [Live Streamlit app](https://aa-usairways-merger-david-ndungu.streamlit.app/)
 - Five-minute video: recording/upload pending.
 
 ## Data and design
@@ -33,7 +33,7 @@ streamlit run app.py
 
 The expected SHA-256 of the decompressed input is `2d525397a8073eb0c2650b0cc890d027bbf993e15869474e11e1038483596759`. The analysis regenerates `results.json` and tables/figures in `analysis_outputs/`. The dashboard reads only the saved results; it never fits models. Its bias and reference-fare controls change the counterfactual and interval; the assumed bias is fixed within each scenario, not estimated.
 
-For Streamlit Community Cloud, select this repository, branch `main`, and entrypoint `app.py`. No secret or API key is needed.
+The live Streamlit Community Cloud app is deployed from this repository, branch `main`, entrypoint `app.py`. No secret or API key is needed.
 
 ## Repository structure
 
