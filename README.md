@@ -10,6 +10,7 @@ David Njihia Ndungu | ECON 5200 | December 2026
 
 - Dashboard: [Live Streamlit app](https://aa-usairways-merger-david-ndungu.streamlit.app/)
 - Presentation video: [Watch the ECON 5200 presentation](https://youtu.be/Whn2PmSu_Qg).
+- - AI methodology: [AI Methodology Appendix (PDF)](./Airline_Merger_AI_Methodology_Appendix_FINAL.pdf)
 
 ## Data and design
 
