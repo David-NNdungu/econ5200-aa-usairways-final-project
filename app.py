@@ -12,7 +12,7 @@ OUT = ROOT / 'analysis_outputs'
 BLUE, NAVY, TEAL, AMBER, GRAY = '#265C9A', '#173652', '#16847C', '#B76A24', '#687785'
 st.set_page_config(page_title='Portfolio analytics | David Ndungu', layout='wide', initial_sidebar_state='expanded')
 st.markdown("""<style>
-.block-container {max-width: 1250px; padding-top: 2rem; padding-bottom: 2rem;}
+.block-container {max-width: 1250px; padding-top: 4rem; padding-bottom: 2rem;}
 [data-testid="stMetric"] {border: 1px solid rgba(120,145,166,.26); border-radius: 8px; padding: 14px 16px;}
 [data-testid="stMetricValue"] {font-size: 1.65rem;}
 h1,h2,h3 {letter-spacing: -.025em;}
