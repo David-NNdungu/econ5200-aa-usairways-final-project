@@ -1,6 +1,20 @@
-# American Airlines–US Airways merger: fare monitoring
+# Portfolio analytics and historical airline pricing research
 
-David Njihia Ndungu | ECON 5200 | December 2026
+David Njihia Ndungu | Original ECON 5200 research: December 2026
+
+## Treasury portfolio monitor (independent extension)
+
+The live dashboard opens with a fictional USD fixed-income portfolio. The original airline analysis is available through the sidebar without changing its underlying estimates or data. This extension demonstrates portfolio analytics, not Amazon’s internal processes or actual fund positions.
+
+- Eight illustrative securities plus cash: fixed-income discounted cash flow valuation, maturity ladder, NAV, DV01 and modified duration.
+- Price-only return against the Treasury subportfolio (not an external index); yield and credit-spread shocks use exact repricing.
+- Six-month cash forecast, 90-day coverage ratio, and configurable non-government issuer limits.
+- Synthetic book/custodian reconciliation with two deliberately introduced breaks, exception export, and data-quality checks.
+- Downloadable positions, liquidity forecast, exception queue and deterministic committee report.
+
+All positions, yields, forecasts, limits, benchmark inputs and custodian records are illustrative, not observed or proprietary data. The finance extension does not derive securities prices or cash forecasts from the airline fare data. The simulated snapshot is fixed to 2026-12-31. No live AI API is called; the committee report is generated deterministically from validated model inputs. AI assisted development of this extension. See `src/treasury.py` and `tests/test_treasury.py` for calculation definitions and tests.
+
+## Original ECON 5200 research
 
 **Question:** Did the merger increase fares on pre-merger overlap routes enough to warrant closer review by the DOJ Antitrust Division?
 
