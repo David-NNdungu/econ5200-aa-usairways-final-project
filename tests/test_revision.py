@@ -39,6 +39,7 @@ class RevisionTests(unittest.TestCase):
 
     def test_streamlit_inputs_change_counterfactual(self):
         at=AppTest.from_file(str(ROOT/'app.py'),default_timeout=30).run()
+        at.radio(key='dashboard_view').set_value('Airline pricing research').run()
         self.assertEqual(len(at.exception),0)
         self.assertEqual(len(at.slider),2)
         metric=lambda label: next(m for m in at.metric if m.label==label)
