@@ -10,20 +10,14 @@ from src.scenarios import scenario
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'analysis_outputs'
 BLUE, NAVY, TEAL, AMBER, GRAY = '#265C9A', '#173652', '#16847C', '#B76A24', '#687785'
-st.set_page_config(page_title='Portfolio analytics | David Ndungu', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='AA–US Airways | Merger retrospective', layout='wide', initial_sidebar_state='expanded')
 st.markdown("""<style>
-.block-container {max-width: 1250px; padding-top: 4rem; padding-bottom: 2rem;}
+.block-container {max-width: 1250px; padding-top: 2rem; padding-bottom: 2rem;}
 [data-testid="stMetric"] {border: 1px solid rgba(120,145,166,.26); border-radius: 8px; padding: 14px 16px;}
 [data-testid="stMetricValue"] {font-size: 1.65rem;}
 h1,h2,h3 {letter-spacing: -.025em;}
 [data-testid="stTabs"] button {font-weight: 600; font-size: 1rem;}
 </style>""", unsafe_allow_html=True)
-
-view = st.sidebar.radio('Dashboard', ['Treasury portfolio', 'Airline pricing research'], key='dashboard_view')
-if view == 'Treasury portfolio':
-    from src.treasury import render_treasury
-    render_treasury()
-    st.stop()
 
 @st.cache_data
 def load_evidence():
@@ -63,8 +57,8 @@ def interval_plot(df, labels, height=420):
     return format_fig(f,height=height,x_title='Estimated fare-proxy change (%)',legend=False,left=20)
 
 st.caption('ECON 5200  |  American Airlines–US Airways  |  David Njihia Ndungu  |  December 2026')
-st.title('Airline pricing and market performance research')
-st.markdown('**Historical pricing analysis** · Selected domestic route markets, 2011–2012 and 2014–2016')
+st.title('Maintain fare monitoring while rebuilding the evidence on merger harm')
+st.markdown('**Antitrust decision support** · Selected domestic route markets, 2011–2012 and 2014–2016')
 k1,k2,k3,k4 = st.columns(4)
 k1.metric('Baseline DiD estimate', f"{baseline['effect_pct']:+.2f}%")
 k2.metric('95% route-clustered interval', f"{baseline['low_pct']:+.2f}% to {baseline['high_pct']:+.2f}%")
