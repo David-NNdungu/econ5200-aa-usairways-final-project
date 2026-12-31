@@ -96,7 +96,7 @@ def render_treasury():
     import streamlit as st
     import plotly.graph_objects as go
     navy="#173652"; teal="#16847C"; blue="#265C9A"; red="#B74C45"; gray="#8795A3"
-    def money(x): return f"${x/1e6:,.2f}M"
+    def money(x): return f"{'-' if x < 0 else ''}${abs(x)/1e6:,.2f}M"
     def chart(fig, height=340):
         fig.update_layout(template="plotly_white",height=height,margin=dict(l=15,r=20,t=20,b=40),
                           font=dict(family="Arial",color=navy,size=12),legend=dict(orientation="h",y=-.22),
